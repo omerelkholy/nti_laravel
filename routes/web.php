@@ -2,7 +2,9 @@
 
 // use Illuminate\Support\Facades\Request;
 
+use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\IdeaController;
+use App\Http\Controllers\ProductController;
 use App\Models\Idea;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -17,11 +19,17 @@ Route::get('/ideas/{idea}/edit', [IdeaController::class, 'edit'])->name('ideas.e
 Route::patch('/ideas/{idea}/edit', [IdeaController::class, 'update'])->name("ideas.update");
 Route::delete('/ideas/{idea}', [IdeaController::class, 'destroy'])->name('ideas.destroy');
 
+// Route::resource('ideas', IdeaController::class);
+
+
 // Route::get('/delete-ideas', function () {
 //     session()->forget('ideas');
 
 //     return redirect('/');
 // });
+
+Route::resource('categories', CategoryController::class);
+Route::resource('products', ProductController::class);
 
 
 Route::view("contact", "contact");
